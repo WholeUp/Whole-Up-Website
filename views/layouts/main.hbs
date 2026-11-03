@@ -35,11 +35,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 
 
-  <!-- Open Graph -->
+  <!-- Open Graph / WhatsApp / Social Share Card -->
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{metaDesc}}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="{{#if ogImage}}{{ogImage}}{{else}}https://wholeup.in/favicon.png{{/if}}">
+  <meta property="og:image" content="{{#if ogImage}}{{ogImage}}{{else}}https://wholeup.in/og-image.jpg{{/if}}">
+  <meta property="og:image:secure_url" content="{{#if ogImage}}{{ogImage}}{{else}}https://wholeup.in/og-image.jpg{{/if}}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wholeup Digital Marketing Agency Surat">
   <meta property="og:url" content="{{#if canonicalUrl}}{{canonicalUrl}}{{else}}https://wholeup.in{{/if}}">
   <meta property="og:site_name" content="Wholeup Digital Marketing">
   <meta property="og:locale" content="en_IN">
@@ -48,7 +53,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{title}}">
   <meta name="twitter:description" content="{{metaDesc}}">
-  <meta name="twitter:image" content="{{#if ogImage}}{{ogImage}}{{else}}https://wholeup.in/favicon.png{{/if}}">
+  <meta name="twitter:image" content="{{#if ogImage}}{{ogImage}}{{else}}https://wholeup.in/og-image.jpg{{/if}}">
+  <meta name="twitter:image:alt" content="Wholeup Digital Marketing Agency Surat">
 
   <!-- Canonical -->
   <link rel="canonical" href="{{#if canonicalUrl}}{{canonicalUrl}}{{else}}https://wholeup.in{{/if}}">

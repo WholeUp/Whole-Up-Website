@@ -152,7 +152,7 @@ app.get('/', (req, res) => {
     metaDesc: 'Wholeup is a digital marketing agency. We offer expert SEO, Google Ads, Meta Ads, Web Design, and WhatsApp Automation.',
     canonicalUrl: 'https://wholeup.in',
     metaKeywords: 'digital marketing agency, SEO agency, Google Ads agency, Meta Ads agency, paid ads, WhatsApp automation, web design, social media marketing, case studies, Wholeup',
-    ogImage: 'https://wholeup.in/favicon.png',
+    ogImage: 'https://wholeup.in/og-image.jpg',
     page: 'home',
     services: services.slice(0, 6),
     testimonials,

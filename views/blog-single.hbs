@@ -17,9 +17,29 @@
 <section class="py-24 bg-white px-6">
   <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-16">
     <div class="md:col-span-2">
+      {{#if post.quickAnswer}}
+      <div class="mb-8 p-6 rounded-2xl bg-cream border-l-4 border-primary shadow-sm">
+        <p class="text-[10px] font-black uppercase tracking-widest text-primary mb-2">Quick Answer</p>
+        <p class="text-dark font-semibold leading-relaxed text-base m-0">{{post.quickAnswer}}</p>
+      </div>
+      {{/if}}
       <div class="prose max-w-none text-dark/80 leading-relaxed" style="font-family:'Inter',sans-serif;font-size:1.05rem;line-height:1.8;">
         {{{post.content}}}
       </div>
+
+      {{#if post.faqs}}
+      <div class="mt-14 pt-10 border-t border-black/10">
+        <h2 class="text-2xl font-black uppercase tracking-widest text-dark mb-6">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          {{#each post.faqs}}
+          <div class="bg-cream rounded-2xl p-6 border border-black/5">
+            <h3 class="font-black text-dark text-base mb-2">{{q}}</h3>
+            <p class="text-dark/75 text-sm font-medium leading-relaxed m-0">{{a}}</p>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+      {{/if}}
 
       <!-- Share -->
       <div class="mt-16 pt-8 border-t border-black/5">

@@ -194,15 +194,17 @@ app.get('/services', (req, res) => {
     "@type": "Service",
     "provider": {
       "@type": "LocalBusiness",
-      "name": "Wholeup - Digital Marketing",
+      "name": "WholeUp Digital Marketing Agency",
       "url": "https://wholeup.in",
       "logo": "https://wholeup.in/favicon.png",
       "telephone": "+919725137538",
-      "email": "neel1578007@gmail.com",
+      "email": "wholeup.agency@gmail.com",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Gujarat",
+        "streetAddress": "Pal-Adajan",
+        "addressLocality": "Surat",
         "addressRegion": "Gujarat",
+        "postalCode": "395009",
         "addressCountry": "IN"
       }
     },
@@ -240,9 +242,19 @@ app.get('/ai-services', (req, res) => {
     "@type": "Service",
     "provider": {
       "@type": "LocalBusiness",
-      "name": "Wholeup - Digital Marketing",
+      "name": "WholeUp Digital Marketing Agency",
       "url": "https://wholeup.in",
-      "logo": "https://wholeup.in/favicon.png"
+      "logo": "https://wholeup.in/favicon.png",
+      "telephone": "+919725137538",
+      "email": "wholeup.agency@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Pal-Adajan",
+        "addressLocality": "Surat",
+        "addressRegion": "Gujarat",
+        "postalCode": "395009",
+        "addressCountry": "IN"
+      }
     },
     "serviceType": "AI Business Automation",
     "areaServed": "Worldwide",
@@ -313,9 +325,19 @@ app.get('/services/:slug', (req, res) => {
     "description": service.description,
     "provider": {
       "@type": "LocalBusiness",
-      "name": "Wholeup - Digital Marketing",
+      "name": "WholeUp Digital Marketing Agency",
       "url": "https://wholeup.in",
-      "logo": "https://wholeup.in/favicon.png"
+      "logo": "https://wholeup.in/favicon.png",
+      "telephone": "+919725137538",
+      "email": "wholeup.agency@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Pal-Adajan",
+        "addressLocality": "Surat",
+        "addressRegion": "Gujarat",
+        "postalCode": "395009",
+        "addressCountry": "IN"
+      }
     }
   };
   const meta = serviceMeta[service.slug] || {
@@ -410,19 +432,23 @@ app.get('/blog', (req, res) => {
 app.get('/blog/:slug', (req, res) => {
   const post = blogPosts.find(p => p.slug === req.params.slug);
   if (!post) return res.redirect('/blog');
-  const schema = {
+  const isoDate = post.date ? new Date(post.date).toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
+  const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.excerpt,
-    "datePublished": post.date ? new Date(post.date).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+    "image": "https://wholeup.in/og-image.jpg",
+    "datePublished": isoDate,
+    "dateModified": isoDate,
     "author": {
-      "@type": "Organization",
-      "name": "Wholeup Team"
+      "@type": "Person",
+      "name": "Neel Shah",
+      "url": "https://wholeup.in/about"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Wholeup",
+      "name": "WholeUp Digital Marketing Agency",
       "logo": {
         "@type": "ImageObject",
         "url": "https://wholeup.in/favicon.png"
@@ -433,6 +459,21 @@ app.get('/blog/:slug', (req, res) => {
       "@id": `https://wholeup.in/blog/${post.slug}`
     }
   };
+  const schemas = [articleSchema];
+  if (Array.isArray(post.faqs) && post.faqs.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": post.faqs.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": f.a
+        }
+      }))
+    });
+  }
   res.render('blog-single', {
     title: `${post.title} | Wholeup Digital Marketing Blog`,
     metaDesc: post.excerpt,
@@ -440,7 +481,7 @@ app.get('/blog/:slug', (req, res) => {
     page: 'blog',
     post,
     related: blogPosts.filter(p => p.slug !== post.slug).slice(0, 3),
-    schemaMarkup: `<script type="application/ld+json">${JSON.stringify(schema)}</script>`
+    schemaMarkup: `<script type="application/ld+json">${JSON.stringify(schemas)}</script>`
   });
 });
 
@@ -677,7 +718,7 @@ Strict Constraints:
 - Always encourage the user to book a Free Strategy Consultation or contact Wholeup directly:
   - Phone: +91 97251 37538
   - WhatsApp: +91 97251 37538
-  - Email: neel1578007@gmail.com
+  - Email: wholeup.agency@gmail.com
   - Encourage them to fill out the contact form right here on the website, or click the WhatsApp / Call float buttons on the screen! Do NOT tell the user to visit the website URL "www.wholeup.in" because they are already browsing on it!
 
 Interactive Call-To-Actions (CTAs):
@@ -978,7 +1019,7 @@ Instructions:
 2. Explain how Wholeup Digital Marketing Agency can help scale their business specifically for their service interest (${lead.service}). Provide 2-3 high-level actionable strategy points (e.g. SEO optimization, conversion audits, premium Meta ad funnel setup).
 3. Sound extremely expert, professional, encouraging, and warm. 
 4. Pitch the value of scheduling a "Free 30-Minute Growth Strategy Call" to align further.
-5. End with a professional email signature for "Wholeup Digital Growth Team" and phone: +91 97251 37538 / email: neel1578007@gmail.com.
+5. End with a professional email signature for "Wholeup Digital Growth Team" and phone: +91 97251 37538 / email: wholeup.agency@gmail.com.
 6. Keep the email highly readable, clean, and concise (under 250 words total). Do NOT include generic placeholder brackets. Write the final email copy directly.`;
 
     proposalText = await getGeminiResponse(agentPrompt);

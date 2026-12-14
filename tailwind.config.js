@@ -17,7 +17,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#16A34A",
+        primary: "#15803D",
         cream: "#FAF8F2",
         dark: "#0D0D0D",
         footerbg: "#080C14"

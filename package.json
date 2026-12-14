@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "build:css": "npx tailwindcss@3.4.17 -c tailwind.config.js -i src/input.css -o public/app.min.css --minify"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

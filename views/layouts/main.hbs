@@ -31,8 +31,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="msapplication-TileColor" content="#FAF8F2">
   <meta name="theme-color" content="#16a34a">
 
+  {{#if loadChart}}
   <!-- Chart.js for Interactive Dashboard Charts -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  {{/if}}
 
 
   <!-- Open Graph / WhatsApp / Social Share Card -->
@@ -238,31 +240,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     fbq('init', '{{#if fbPixelId}}{{fbPixelId}}{{else}}1537497547856167{{/if}}');
     fbq('track', 'PageView');
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <noscript><img height="1" width="1" id="fb-pixel-noscript" alt="Facebook Pixel" class="hidden" src="https://www.facebook.com/tr?id={{#if fbPixelId}}{{fbPixelId}}{{else}}1537497547856167{{/if}}&ev=PageView&noscript=1"/></noscript>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: '#16A34A',
-            cream: '#FAF8F2',
-            dark: '#0D0D0D',
-            footerbg: '#080C14'
-          },
-          fontFamily: {
-            sans: ['DM Sans', 'sans-serif'],
-            heading: ['Inter', 'sans-serif'],
-            josefin: ['Josefin Sans', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </noscript>
+  <noscript><img height="1" width="1" id="fb-pixel-noscript" alt="Facebook Pixel" class="hidden" src="https://www.facebook.com/tr?id={{#if fbPixelId}}{{fbPixelId}}{{else}}1537497547856167{{/if}}&ev=PageView&noscript=1"/></noscript>
 
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/app.min.css">
 
   <!-- Global Entity Graph (Organization & WebSite for AIO/GEO) -->
   <script type="application/ld+json">
@@ -443,143 +432,122 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 {{> chatbot}}
 {{> floatbtns}}
 
-<!-- Non-render-blocking JS Scripts loaded at the bottom of the body -->
-<script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+<!-- Deferred JS Scripts loaded non-blocking at the bottom of the body -->
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js" defer></script>
 {{#if loadThree}}
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 {{/if}}
 
 <script>
-  // Ultra smooth scroll
   let lenis;
-  try {
-    if (typeof Lenis !== 'undefined') {
-      lenis = new Lenis({
-        duration: 1.6,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smooth: true,
-        smoothTouch: false,
-        touchMultiplier: 1.5,
-        infinite: false
-      });
-      function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
-      requestAnimationFrame(raf);
+  window.addEventListener('DOMContentLoaded', () => {
+    // Ultra smooth scroll (Desktop only — native mobile scroll stays crisp)
+    try {
+      if (typeof Lenis !== 'undefined' && window.innerWidth >= 768) {
+        lenis = new Lenis({
+          duration: 1.4,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smooth: true,
+          smoothTouch: false,
+          touchMultiplier: 1.5,
+          infinite: false
+        });
+        function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
 
-      // Progress bar
-      const pBar = document.getElementById('progress-bar');
-      if (pBar) {
-        lenis.on('scroll', ({progress}) => {
-          pBar.style.width = (progress*100) + '%';
+        const pBar = document.getElementById('progress-bar');
+        if (pBar) {
+          lenis.on('scroll', ({progress}) => {
+            pBar.style.width = (progress*100) + '%';
+          });
+        }
+      }
+    } catch (e) {
+      console.warn('Lenis failed to initialize:', e);
+    }
+
+    // Custom cursor (Desktop only)
+    const dot = document.querySelector('.cursor-dot');
+    const shadow = document.querySelector('.cursor-shadow');
+    if (dot && shadow && window.innerWidth >= 768) {
+      let mx=0,my=0,sx=0,sy=0;
+      document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; });
+      function animateCursor(){
+        sx+=(mx-sx)*.12; sy+=(my-sy)*.12;
+        dot.style.left=mx+'px'; dot.style.top=my+'px';
+        shadow.style.left=sx+'px'; shadow.style.top=sy+'px';
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+
+      document.addEventListener('mousedown', () => shadow.classList.add('cursor-click'));
+      document.addEventListener('mouseup', () => setTimeout(() => shadow.classList.remove('cursor-click'), 150));
+      document.querySelectorAll('a,button,.magnetic-btn').forEach(el=>{
+        el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+        el.addEventListener('mouseleave',()=>{
+          document.body.classList.remove('cursor-hover');
+          if (typeof gsap !== 'undefined') gsap.to(el,{x:0,y:0,duration:.4});
+        });
+        el.addEventListener('mousemove',e=>{
+          const r=el.getBoundingClientRect();
+          if (typeof gsap !== 'undefined') gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.2,y:(e.clientY-r.top-r.height/2)*.2,duration:.3});
+        });
+      });
+    }
+
+    // GSAP ScrollTrigger — only animate scroll reveals cleanly
+    try {
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        if (lenis) {
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add(time=>lenis.raf(time*1000));
+        }
+        gsap.ticker.lagSmoothing(0);
+
+        gsap.utils.toArray('.gs-reveal').forEach((el) => {
+          gsap.fromTo(el,
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.65, ease: 'power2.out',
+              scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+            }
+          );
+        });
+
+        gsap.utils.toArray('.gs-stagger-parent').forEach((parent) => {
+          const children = parent.querySelectorAll('.gs-stagger-item');
+          gsap.fromTo(children,
+            { y: 30, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6, stagger: 0.06, ease: 'power3.out',
+              scrollTrigger: { trigger: parent, start: 'top 88%', once: true }
+            }
+          );
+        });
+      } else {
+        document.querySelectorAll('.gs-reveal, .gs-stagger-item').forEach(el => {
+          el.style.opacity = '1';
+          el.style.transform = 'none';
         });
       }
-    }
-  } catch (e) {
-    console.warn('Lenis failed to initialize:', e);
-  }
-
-  // Cursor
-  const dot = document.querySelector('.cursor-dot');
-  const shadow = document.querySelector('.cursor-shadow');
-  if(dot && shadow) {
-    let mx=0,my=0,sx=0,sy=0;
-    document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; });
-    function animateCursor(){
-      sx+=(mx-sx)*.12; sy+=(my-sy)*.12;
-      dot.style.left=mx+'px'; dot.style.top=my+'px';
-      shadow.style.left=sx+'px'; shadow.style.top=sy+'px';
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-    
-    // Add Click ripple effect
-    document.addEventListener('mousedown', () => {
-      shadow.classList.add('cursor-click');
-    });
-    document.addEventListener('mouseup', () => {
-      setTimeout(() => shadow.classList.remove('cursor-click'), 150);
-    });
-    document.querySelectorAll('a,button,.magnetic-btn').forEach(el=>{
-      el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
-      el.addEventListener('mouseleave',()=>{
-        document.body.classList.remove('cursor-hover');
-        if (typeof gsap !== 'undefined') {
-          gsap.to(el,{x:0,y:0,duration:.5});
-        }
-      });
-      el.addEventListener('mousemove',e=>{
-        const r=el.getBoundingClientRect();
-        if (typeof gsap !== 'undefined') {
-          gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.2,y:(e.clientY-r.top-r.height/2)*.2,duration:.3});
-        }
-      });
-    });
-  }
-
-  // GSAP ScrollTrigger — ultra smooth staggered reveals
-  try {
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-      gsap.registerPlugin(ScrollTrigger);
-      if (lenis) {
-        lenis.on('scroll', ScrollTrigger.update);
-        gsap.ticker.add(time=>lenis.raf(time*1000));
-      }
-      gsap.ticker.lagSmoothing(0);
-
-      // Staggered reveal for groups
-      gsap.utils.toArray('.gs-reveal').forEach((el, i) => {
-        gsap.fromTo(el,
-          { y: 32, opacity: 0, scale: 0.98 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
-          }
-        );
-      });
-
-      // Staggered cascade reveal for grids
-      gsap.utils.toArray('.gs-stagger-parent').forEach((parent) => {
-        const children = parent.querySelectorAll('.gs-stagger-item');
-        gsap.fromTo(children,
-          { y: 45, opacity: 0, scale: 0.96 },
-          { 
-            y: 0, 
-            opacity: 1, 
-            scale: 1, 
-            duration: 0.85, 
-            stagger: 0.08,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: parent, start: 'top 85%', once: true }
-          }
-        );
-      });
-    } else {
-      // Fallback: make all reveals visible immediately
+    } catch (e) {
       document.querySelectorAll('.gs-reveal, .gs-stagger-item').forEach(el => {
         el.style.opacity = '1';
         el.style.transform = 'none';
       });
     }
-  } catch (e) {
-    console.warn('GSAP/ScrollTrigger initialization failed:', e);
-    // Fallback: make all reveals visible immediately
-    document.querySelectorAll('.gs-reveal, .gs-stagger-item').forEach(el => {
-      el.style.opacity = '1';
-      el.style.transform = 'none';
-    });
-  }
 
-  // Enhanced VanillaTilt
-  try {
-    if(window.innerWidth>=768 && typeof VanillaTilt !== 'undefined'){
-      VanillaTilt.init(document.querySelectorAll('[data-tilt]'),{
-        glare:true,'max-glare':.04,scale:1.025,speed:400,perspective:1200
-      });
-    }
-  } catch (e) {
-    console.warn('VanillaTilt failed to initialize:', e);
-  }
+    // VanillaTilt (Desktop only)
+    try {
+      if (window.innerWidth >= 768 && typeof VanillaTilt !== 'undefined') {
+        VanillaTilt.init(document.querySelectorAll('[data-tilt]'), {
+          glare: true, 'max-glare': .04, scale: 1.025, speed: 400, perspective: 1200
+        });
+      }
+    } catch (e) {}
+  });
 
   // Mobile nav
   function toggleMobileMenu(){
@@ -936,15 +904,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     loadSuggestionChips('default');
   });
 
-  // Premium Branded Preloader Script (WholeUp W Animated Reveal)
+  // Premium Branded Preloader Script (Snappy Desktop First-Visit; Instant Mobile Paint for LCP)
   (function() {
     const preloader = document.getElementById('preloader');
     if (!preloader) return;
-    
-    // Prevent scrolling during preloader
+
+    const skipPreloader = window.innerWidth < 768 || sessionStorage.getItem('wholeup_loaded') === '1';
+    if (skipPreloader) {
+      preloader.style.display = 'none';
+      document.body.style.overflow = '';
+      return;
+    }
+
+    sessionStorage.setItem('wholeup_loaded', '1');
     document.body.style.overflow = 'hidden';
     if (typeof lenis !== 'undefined' && lenis) lenis.stop();
-    
+
     let isExited = false;
 
     function safeExit() {
@@ -960,138 +935,64 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
           }
         });
-        
-        // Logo & brand text slide up and fade
+
         exitTl.to(['#loader-logo-wrap', '#loader-brand-text'], {
-          y: -40,
+          y: -30,
           opacity: 0,
-          duration: 0.35,
+          duration: 0.25,
           ease: 'power2.in'
         }, 0);
-        
-        // Curtain slides up cleanly
+
         exitTl.to(preloader, {
           yPercent: -100,
-          duration: 0.55,
+          duration: 0.35,
           ease: 'power3.inOut'
-        }, 0.12);
-
-        // Page content reveal
-        exitTl.fromTo('main', {
-          y: 20,
-          opacity: 0.8
-        }, {
-          y: 0,
-          opacity: 1,
-          duration: 0.5,
-          ease: 'power2.out'
-        }, 0.18);
+        }, 0.08);
       } else {
-        preloader.style.transition = 'transform 0.5s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease';
+        preloader.style.transition = 'transform 0.35s ease, opacity 0.35s ease';
         preloader.style.transform = 'translateY(-100%)';
         preloader.style.opacity = '0';
         setTimeout(() => {
           preloader.style.display = 'none';
           document.body.style.overflow = '';
           if (typeof lenis !== 'undefined' && lenis) lenis.start();
-        }, 520);
+        }, 360);
       }
     }
 
     function runAnimation() {
       if (isExited) return;
       if (typeof gsap === 'undefined') {
-        setTimeout(safeExit, 400);
+        safeExit();
         return;
       }
 
-      // Safe SVG initialization with center transform origin
       gsap.set('#loader-arrow-head', { scale: 0, transformOrigin: '50% 50%', opacity: 1 });
       gsap.set('#loader-star', { scale: 0, transformOrigin: '50% 50%', opacity: 1 });
-      gsap.set('#loader-brand-text', { y: 10, opacity: 0 });
+      gsap.set('#loader-brand-text', { y: 8, opacity: 0 });
 
       const tl = gsap.timeline({
-        onComplete: () => {
-          // 200ms hold so full logo is clearly visible, then smooth exit
-          setTimeout(safeExit, 200);
-        }
+        onComplete: () => setTimeout(safeExit, 80)
       });
-      
-      // 1. Draw Left Black Wing & Right Green Wing
-      tl.to('#loader-left-wing', {
-        strokeDashoffset: 0,
-        duration: 0.7,
-        ease: 'power2.out'
-      }, 0);
-      
-      tl.to('#loader-right-wing', {
-        strokeDashoffset: 0,
-        duration: 0.7,
-        ease: 'power2.out'
-      }, 0);
-      
-      // 2. Arrowhead pops out with nice bounce
-      tl.to('#loader-arrow-head', {
-        scale: 1,
-        duration: 0.45,
-        ease: 'back.out(1.8)'
-      }, 0.52);
 
-      // 3. Sparkle Star pops and rotates
-      tl.to('#loader-star', {
-        scale: 1,
-        rotation: 45,
-        duration: 0.45,
-        ease: 'back.out(1.8)'
-      }, 0.6);
-
-      // 4. WholeUp Agency brand text fades in
-      tl.to('#loader-brand-text', {
-        y: 0,
-        opacity: 1,
-        duration: 0.35,
-        ease: 'power2.out'
-      }, 0.65);
+      tl.to('#loader-left-wing', { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' }, 0);
+      tl.to('#loader-right-wing', { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' }, 0);
+      tl.to('#loader-arrow-head', { scale: 1, duration: 0.28, ease: 'back.out(1.6)' }, 0.32);
+      tl.to('#loader-star', { scale: 1, rotation: 45, duration: 0.28, ease: 'back.out(1.6)' }, 0.38);
+      tl.to('#loader-brand-text', { y: 0, opacity: 1, duration: 0.25, ease: 'power2.out' }, 0.42);
     }
 
-    // Trigger animation as soon as GSAP is available
-    if (typeof gsap !== 'undefined') {
-      runAnimation();
-    } else {
-      let attempts = 0;
-      const checkInterval = setInterval(() => {
-        attempts++;
-        if (typeof gsap !== 'undefined') {
-          clearInterval(checkInterval);
-          runAnimation();
-        } else if (attempts > 50) {
-          clearInterval(checkInterval);
-          safeExit();
-        }
-      }, 20);
-    }
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof gsap !== 'undefined') runAnimation();
+      else safeExit();
+    });
 
-    // Hard absolute failsafe timeout: NEVER let preloader stick longer than 1.8s
-    setTimeout(safeExit, 1800);
+    setTimeout(safeExit, 1100);
 
-    // Handle back/forward navigation cache (bfcache) - instantly dismiss preloader
-    window.addEventListener('pageshow', (event) => {
+    window.addEventListener('pageshow', () => {
       preloader.style.display = 'none';
       document.body.style.overflow = '';
     });
-  })();
-
-  // Load Fonts & Icons asynchronously
-  (function() {
-    const gfLink = document.createElement('link');
-    gfLink.rel = 'stylesheet';
-    gfLink.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&family=Josefin+Sans:wght@100;200;300;400;500;600;700&display=swap';
-    document.head.appendChild(gfLink);
-
-    const faLink = document.createElement('link');
-    faLink.rel = 'stylesheet';
-    faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
-    document.head.appendChild(faLink);
   })();
 </script>
 </body>

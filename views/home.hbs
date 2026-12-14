@@ -152,7 +152,7 @@
           </div>
           <div>
             <p class="text-sm font-semibold text-dark leading-none">Trusted by growing businesses</p>
-            <p class="text-[9px] text-gray-400 uppercase tracking-widest mt-1">Across Brands</p>
+            <p class="text-[9px] text-gray-600 uppercase tracking-widest mt-1">Across Brands</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -171,7 +171,7 @@
         <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
           <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary"><i class="fas fa-chart-pie"></i></div>
           <div>
-            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Campaign ROAS</p>
+            <p class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Campaign ROAS</p>
             <p class="text-2xl font-black text-dark">4.8x Return</p>
           </div>
         </div>
@@ -772,38 +772,38 @@
 <!-- CLIENT SIDE GSAP ADVANCED HOMEPAGE TIMELINE & SCROLL SCRIPTS -->
 <script>
   window.addEventListener('DOMContentLoaded', () => {
-    // Only run if GSAP is available
-    if (typeof gsap !== 'undefined') {
+    // Only animate hero on Desktop so Mobile paints LCP immediately with zero opacity delay
+    if (typeof gsap !== 'undefined' && window.innerWidth >= 768) {
       // ════ HERO LOAD ANIMATIONS ════
       const heroTl = gsap.timeline();
-      
-      gsap.set('.hero-reveal-item', { opacity: 0, y: 30 });
+
+      gsap.set('.hero-reveal-item', { opacity: 0, y: 20 });
       gsap.set('.title-line-text', { translateY: '100%', opacity: 0 });
-      gsap.set('#hero-visual-block .absolute', { opacity: 0, scale: 0.9 });
-      
+      gsap.set('#hero-visual-block .absolute', { opacity: 0, scale: 0.94 });
+
       heroTl.to('.hero-reveal-item', {
         opacity: 1,
         y: 0,
-        duration: 0.8,
-        stagger: 0.12,
+        duration: 0.5,
+        stagger: 0.08,
         ease: 'power3.out'
       });
 
       heroTl.to('.title-line-text', {
         translateY: '0%',
         opacity: 1,
-        duration: 1.1,
-        stagger: 0.12,
+        duration: 0.6,
+        stagger: 0.08,
         ease: 'power4.out'
-      }, 0.15);
-      
+      }, 0.08);
+
       heroTl.to('#hero-visual-block .absolute', {
         opacity: 1,
         scale: 1,
-        duration: 1.0,
-        stagger: 0.15,
+        duration: 0.6,
+        stagger: 0.1,
         ease: 'back.out(1.2)'
-      }, "-=0.7");
+      }, "-=0.45");
 
       // ════ HERO MOUSE PARALLAX EFFECT ════
       const heroSection = document.getElementById('home');

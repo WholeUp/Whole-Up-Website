@@ -60,7 +60,17 @@ app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), {
+  maxAge: '7d',
+  etag: true,
+  setHeaders: (res, filePath) => {
+    if (/\.(xml|txt|html)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+    } else if (/\.(css|js|png|jpg|jpeg|svg|webp|ico|woff2)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+    }
+  }
+}));
 
 // Middleware to inject canonical URL to all rendered pages
 app.use((req, res, next) => {
@@ -389,6 +399,7 @@ app.get('/portfolio/:slug', (req, res) => {
     page: 'portfolio',
     project,
     related: portfolio.filter(p => p.slug !== project.slug).slice(0, 3),
+    loadChart: true,
     schemaMarkup: `<script type="application/ld+json">${JSON.stringify(schema)}</script>`
   });
 });
@@ -399,7 +410,8 @@ app.get('/apex-scanner', (req, res) => {
     title: 'ApexAI Stock Scanner | Live Interactive Market Analysis',
     metaDesc: 'ApexAI Stock Scanner is an advanced automated stock market scanner with real-time breakout indicator logs and 75-80% analysis accuracy mockup.',
     canonicalUrl: 'https://wholeup.in/apex-scanner',
-    page: 'portfolio'
+    page: 'portfolio',
+    loadChart: true
   });
 });
 
@@ -610,7 +622,8 @@ app.get('/dashboard', (req, res) => {
   }
   res.render('dashboard', {
     title: 'Client Dashboard | Whole Up',
-    page: 'dashboard'
+    page: 'dashboard',
+    loadChart: true
   });
 });
 

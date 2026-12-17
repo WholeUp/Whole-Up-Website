@@ -158,11 +158,11 @@ function scoreLead(leadData) {
 // HOME
 app.get('/', (req, res) => {
   res.render('home', {
-    title: 'Wholeup | Digital Marketing Agency | SEO & Ads',
-    metaDesc: 'Wholeup is a digital marketing agency. We offer expert SEO, Google Ads, Meta Ads, Web Design, and WhatsApp Automation.',
+    title: 'WholeUp | Digital Marketing, SEO & Web Agency Surat',
+    metaDesc: 'WholeUp Digital Marketing Agency in Surat — High-ROAS Meta & Google Ads, Sub-Second Custom Websites, Shopify Stores, SEO/AEO/GEO & 24/7 AI Automation.',
     canonicalUrl: 'https://wholeup.in',
-    metaKeywords: 'digital marketing agency, SEO agency, Google Ads agency, Meta Ads agency, paid ads, WhatsApp automation, web design, social media marketing, case studies, Wholeup',
-    ogImage: 'https://wholeup.in/og-image.jpg',
+    metaKeywords: 'digital marketing agency Surat, SEO agency Surat, Google Ads agency, Meta Ads agency, custom website development, Shopify store Surat, WhatsApp automation, WholeUp',
+    ogImage: 'https://wholeup.in/og-image.jpg?v=2',
     page: 'home',
     services: services.slice(0, 6),
     testimonials,
